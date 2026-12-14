@@ -2,6 +2,7 @@ import type { TestItem } from '../types';
 import { BONE_LEARNING_UNIT } from './boneUnitData';
 import { BINDEGEWEBE_LEARNING_UNIT } from './connectiveTissueUnitData';
 import { VASCULAR_LEARNING_UNIT } from './vascularUnitData';
+import { HEART_LEARNING_UNIT } from './heartUnitData';
 import { PHYSICS_OSCILLATION_LEARNING_UNIT } from './physicsOscillationUnitData';
 import { ENGLISH_BAR_CHARTS_TEST } from './englishBarChartsUnitData';
 
@@ -47,6 +48,19 @@ export const CURATED_TESTS: TestItem[] = [
     visibility: 'class',
     authorUid: 'curated',
     unit: VASCULAR_LEARNING_UNIT,
+  },
+  {
+    id: 'anatomie-herz-4',
+    title: 'Bau des Herzens & Kreislaufsysteme',
+    subject: 'anatomie',
+    date: 'Lerneinheit 4',
+    desc: 'Komplette Prüfungsvorbereitung: 11 PowerPoint-Folien, Lernzusammenfassung, NotebookLM Audio/Video & Mindmap, 3-Level-Karteikarten (Grün/Orange/Rot) und Probetests mit 5 Herz-Grafiken zum Beschriften.',
+    summary: HEART_LEARNING_UNIT.summaryIntro,
+    tasks: 'Interaktive Probetests (Single Choice, Multiple Answer, Offene Fragen & 5 Herz-Grafiken beschriften) im Lernstudio öffnen.',
+    mindmap: 'Interaktive Mindmap & NotebookLM-Verknüpfung im Lernstudio öffnen.',
+    visibility: 'class',
+    authorUid: 'curated',
+    unit: HEART_LEARNING_UNIT,
   },
   {
     id: 'physik-schwingungen-1',

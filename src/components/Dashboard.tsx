@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Inbox,
+  Info,
   LogOut,
   MessageCircle,
   Send,
@@ -39,6 +40,7 @@ import type {
   TourStep,
 } from '../types';
 import { AdminMediaHubView } from './AdminMediaHubView';
+import { AiNoticeModal } from './AiNoticeModal';
 import { AvatarCanvas } from './AvatarCanvas';
 import { BrandLogo } from './BrandLogo';
 import { ChatView } from './ChatView';
@@ -98,6 +100,7 @@ export function Dashboard() {
   const [gameInitialUnitId, setGameInitialUnitId] = useState<string>('all');
   const [gameOpenLeaderboard, setGameOpenLeaderboard] = useState(false);
   const [publicMaterials, setPublicMaterials] = useState<AdminMaterialItem[]>([]);
+  const [aiNoticeOpen, setAiNoticeOpen] = useState(false);
 
   const handleSelectTest = useCallback((test: TestItem, initialStep?: StudioStepId) => {
     const hasMedia =
@@ -493,8 +496,8 @@ export function Dashboard() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-[#d8e6df]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 shrink-0">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <BrandLogo compact className="shrink-0" />
             <div className="flex items-baseline gap-2">
               <span className="font-display font-extrabold text-[#0b2545] text-base sm:text-lg tracking-tight whitespace-nowrap">
@@ -506,15 +509,27 @@ export function Dashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <PWAInstallButton compact />
+
+            <button
+              type="button"
+              id="nav-ai-notice-btn"
+              onClick={() => setAiNoticeOpen(true)}
+              aria-label="Hinweis zu KI-Inhalten"
+              title="Hinweis zu KI-Inhalten"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 px-2 sm:px-3 sm:py-1.5 rounded-full border border-amber-300 bg-amber-50/85 text-[#0b2545] text-xs font-bold hover:bg-amber-100/80 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Info className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-700 shrink-0" />
+              <span className="hidden sm:inline">Hinweis</span>
+            </button>
 
             <button
               type="button"
               id="mascot-nav-btn"
               onClick={() => setTourActive(true)}
               aria-label="Tutorial starten"
-              className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-h-0 px-2 sm:pl-1.5 sm:pr-3 sm:py-1 rounded-full border border-emerald-300 bg-emerald-50/80 text-[#0b2545] text-xs font-bold hover:bg-emerald-100/70 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 px-2 sm:pl-1.5 sm:pr-3 sm:py-1 rounded-full border border-emerald-300 bg-emerald-50/80 text-[#0b2545] text-xs font-bold hover:bg-emerald-100/70 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span className="w-6 h-6 rounded-full bg-white border border-emerald-200 flex items-center justify-center overflow-hidden shrink-0">
                 <MascotAvatar mood="happy" className="w-5 h-5" />
@@ -526,14 +541,14 @@ export function Dashboard() {
               type="button"
               id="nav-profile-pill"
               onClick={() => setActiveView('profile')}
-              className={`inline-flex items-center gap-2 min-h-[44px] sm:min-h-0 pl-1.5 pr-2.5 sm:pr-3 py-1 rounded-full border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 min-h-[40px] sm:min-h-0 pl-1.5 pr-2 sm:pr-3 py-1 rounded-full border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeView === 'profile'
                   ? 'border-[#0b2545] bg-[#f4f7f6]'
                   : 'border-[#d8e6df] bg-white hover:border-[#0d9488]'
               }`}
             >
               <AvatarCanvas avatar={profile} className="w-7 h-7" />
-              <span className="text-xs sm:text-sm font-bold text-[#0b2545] max-w-[90px] sm:max-w-[110px] truncate">
+              <span className="text-xs sm:text-sm font-bold text-[#0b2545] max-w-[72px] sm:max-w-[110px] truncate">
                 {profile.username}
               </span>
               {profile.titleText && (
@@ -551,7 +566,7 @@ export function Dashboard() {
               onClick={logout}
               aria-label={isEarlyAccess ? 'Zur Anmeldung' : 'Abmelden'}
               title={isEarlyAccess ? 'Zur Anmeldung' : 'Abmelden'}
-              className="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-h-0 px-2.5 sm:py-2 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 hover:border-red-200 transition-colors cursor-pointer shrink-0 text-xs font-semibold"
+              className="inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 px-2 sm:px-2.5 sm:py-2 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 hover:border-red-200 transition-colors cursor-pointer shrink-0 text-xs font-semibold"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden md:inline">
@@ -914,6 +929,11 @@ export function Dashboard() {
           />
         </div>
       )}
+
+      <AiNoticeModal
+        open={aiNoticeOpen}
+        onClose={() => setAiNoticeOpen(false)}
+      />
 
       <TourOverlay
         steps={dashboardTourSteps}

@@ -18,6 +18,7 @@ export const GAME_LEADERBOARD_TABS: readonly GameLeaderboardTab[] = [
   { id: 'anatomie-knochen-1', label: 'Anatomie · Knochen', shortLabel: 'Knochen' },
   { id: 'anatomie-bindegewebe-2', label: 'Anatomie · Bindegewebe', shortLabel: 'Bindegewebe' },
   { id: 'anatomie-gefaesssystem-3', label: 'Anatomie · Gefäßsystem', shortLabel: 'Gefäßsystem' },
+  { id: 'anatomie-herz-4', label: 'Anatomie · Bau des Herzens', shortLabel: 'Herz' },
   { id: 'physik-schwingungen-1', label: 'Physik · Schwingungen', shortLabel: 'Schwingungen' },
 ] as const;
 
@@ -170,6 +171,7 @@ export function readAllLocalCategoryHighScores(): Record<
     'anatomie-knochen-1': readLocalCategoryHighScore('anatomie-knochen-1'),
     'anatomie-bindegewebe-2': readLocalCategoryHighScore('anatomie-bindegewebe-2'),
     'anatomie-gefaesssystem-3': readLocalCategoryHighScore('anatomie-gefaesssystem-3'),
+    'anatomie-herz-4': readLocalCategoryHighScore('anatomie-herz-4'),
     'physik-schwingungen-1': readLocalCategoryHighScore('physik-schwingungen-1'),
   };
 }

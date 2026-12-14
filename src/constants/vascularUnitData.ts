@@ -28,7 +28,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 2,
     title: 'Folie 2 · Blutgefäße: Bauprinzip, Pfortader & Anastomosen',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-1_624ba368.png',
-    audioStartSec: 95,
+    audioStartSec: 285,
     takeaways: [
       'Generelles Bauprinzip: Blut fließt über Arteriolen durch genau 1 Kapillargebiet in Venolen.',
       'Pfortadersystem (2 Kapillargebiete hintereinander): Venöses Blut aus dem ersten Kapillarbett (z. B. Darm) zieht über eine Pfortader in ein zweites Kapillargebiet (z. B. Leber).',
@@ -40,7 +40,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 3,
     title: 'Folie 3 · Feinbau: Arterie vs. Vene (3 Wandschichten)',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-2_83de3bd2.png',
-    audioStartSec: 195,
+    audioStartSec: 580,
     takeaways: [
       'Drei gemeinsame Wandschichten von innen nach außen: Tunica interna (Intima), Tunica media (Media) und Tunica externa (Adventitia).',
       'Tunica interna (Intima): Endothel, lockeres Bindegewebe und Lamina elastica interna — in Venen bildet sie zusätzlich die Venenklappen.',
@@ -52,7 +52,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 4,
     title: 'Folie 4 · Feinbau: Arterie & Windkesselfunktion',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-3_6b836e5e.png',
-    audioStartSec: 300,
+    audioStartSec: 870,
     takeaways: [
       'Herznahe elastische Arterien (z. B. Aorta) speichern während der Systole durch elastische Dehnung einen Teil des Schlagvolumens (Windkesselfunktion).',
       'In der Diastole schließt die Aortenklappe und die gedehnte Arterienwand zieht sich elastisch zusammen → das Blut fließt gleichmäßig und kontinuierlich weiter.',
@@ -64,7 +64,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 5,
     title: 'Folie 5 · Feinbau: Vene, Venenklappen & Muskelpumpe',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-4_502725be.png',
-    audioStartSec: 410,
+    audioStartSec: 1160,
     takeaways: [
       'Schritt 1 (vor Muskelkontraktion): Blut strömt passiv von unten in das Venensegment ein.',
       'Schritt 2 (Muskelkontraktion): Skelettmuskel komprimiert die Vene → Druck steigt → obere Klappe öffnet, untere schließt → Blut fließt Richtung Herz.',
@@ -76,7 +76,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 6,
     title: 'Folie 6 · Venenklappen: Gesund vs. Insuffizienz vs. Varikosis',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-5_a71da459.png',
-    audioStartSec: 515,
+    audioStartSec: 1455,
     takeaways: [
       'Gesunde Venenklappen schließen bei Muskelentspannung absolut dicht ab und lassen Blut ausschließlich herzwärts strömen.',
       'Klappeninsuffizienz: Durch sinkende Wandspannung (↓) schließen die Klappensegel nicht mehr vollständig → venöser Rückfluss (Reflux).',
@@ -88,7 +88,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 7,
     title: 'Folie 7 · Feinbau: Kapillarbett, Endothel & Perizyt',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-6_362b67c2.png',
-    audioStartSec: 620,
+    audioStartSec: 1745,
     takeaways: [
       'Blutstrom-Richtung im Mikrogefäßnetz: Arteriole (O₂-reich) → Kapillaren (Stoff- und Gasaustausch) → Venole (O₂-arm).',
       'Glatte Gefäßmuskelzellen umgeben Arteriolen und steuern als „Widerstandsgefäße“ den Blutdruck und die Durchblutung des Kapillarbetts.',
@@ -100,7 +100,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 8,
     title: 'Folie 8 · Feinbau: Die 3 Kapillartypen (A, B, C)',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-7_41ca70e8.png',
-    audioStartSec: 725,
+    audioStartSec: 2040,
     takeaways: [
       'A · Kontinuierlicher Typ: Geschlossene Endothelzellschicht (tight & adherens junctions), enger Interzellularspalt und durchgehende Basalmembran (z. B. Muskel, Gehirn).',
       'B · Fenestrierter Typ: Durchgehende Basalmembran, aber Endothel mit großen Poren (Fenestrae) für hohen Flüssigkeitsaustausch (z. B. Niere, Darm, endokrine Drüsen).',
@@ -112,7 +112,7 @@ export const VASCULAR_SLIDES: SlideItem[] = [
     slideNumber: 9,
     title: 'Folie 9 · Versorgung der Gefäßwand: Vasa Vasorum',
     imageUrl: '/assets/aistudio/0d8e000ee9d328d102517285713ec8db-8_e4edb870.png',
-    audioStartSec: 840,
+    audioStartSec: 2325,
     takeaways: [
       'Vasa vasorum („Gefäße der Gefäße“): Eigenes feines Kapillar- und Gefäßnetz zur Ernährung der dicken Wand großer Arterien und Venen.',
       'Vasa Vasorum Interna (VVI) entspringen direkt aus dem Arterienlumen und versorgen innere/mittlere Wandschichten.',
@@ -1314,9 +1314,9 @@ export const VASCULAR_LEARNING_UNIT: LearningUnitContent = {
   heroImageAlt:
     'Anatomische Illustration des menschlichen Gefäßsystems mit Herzquerschnitt, Arterie, Vene mit Klappe und Kapillarnetz',
   quickTileSummarySubtitle: 'Kreislauf, Windkessel & 3 Kapillartypen',
-  audioUrl: '',
-  audioTitle: 'Lerneinheit 3 · Gefäßsystem (Audio folgt durch Admin-Upload)',
-  audioDurationLabel: 'Upload bereit',
+  audioUrl: '/assets/aistudio/Thialer_Gefaesse.mp3',
+  audioTitle: 'Thialer Audio-Erklärung: Gefäßsystem & Feinbau der Blutgefäße',
+  audioDurationLabel: '43:36',
   audioChapters: [
     {
       timeSec: 0,
@@ -1324,42 +1324,42 @@ export const VASCULAR_LEARNING_UNIT: LearningUnitContent = {
       description: 'Kleiner & großer Kreislauf, Herzkammern, Aorta, Hohlvenen & Lungengefäße.',
     },
     {
-      timeSec: 95,
+      timeSec: 285,
       label: '02 · Blutgefäße, Pfortader & Anastomosen (Folie 2)',
       description: '1 vs. 2 Kapillargebiete sowie arteriovenöse, arterielle und venöse Anastomosen.',
     },
     {
-      timeSec: 195,
+      timeSec: 580,
       label: '03 · Feinbau: Arterie vs. Vene (Folie 3)',
       description: 'Tunica interna (Intima), Tunica media (Media) und Tunica externa (Adventitia).',
     },
     {
-      timeSec: 300,
+      timeSec: 870,
       label: '04 · Arterie & Windkesselfunktion (Folie 4)',
       description: 'Systolische Dehnung, diastolische Rückstellung & gleichmäßiger Blutstrom.',
     },
     {
-      timeSec: 410,
+      timeSec: 1160,
       label: '05 · Vene, Venenklappen & Muskelpumpe (Folie 5)',
       description: 'Alle 3 Phasen des venösen Rückstroms durch Skelettmuskulatur und Klappen.',
     },
     {
-      timeSec: 515,
+      timeSec: 1455,
       label: '06 · Gesunde Klappen, Insuffizienz & Varikosis (Folie 6)',
       description: 'Wandspannung ↓, Reflux und Entwicklung von Krampfadern.',
     },
     {
-      timeSec: 620,
+      timeSec: 1745,
       label: '07 · Kapillarbett, Endothel & Perizyten (Folie 7)',
       description: 'Blutstrom von Arteriole über Kapillaren zu Venole & beteiligte Zellen.',
     },
     {
-      timeSec: 725,
+      timeSec: 2040,
       label: '08 · Die 3 Kapillartypen A, B, C (Folie 8)',
       description: 'Kontinuierlich, fenestriert und diskontinuierlich im direkten Vergleich.',
     },
     {
-      timeSec: 840,
+      timeSec: 2325,
       label: '09 · Gefäßwand-Versorgung: Vasa Vasorum (Folie 9)',
       description: 'Vasa Vasorum Interna (VVI), Externa (VVE) & Venous Vasa Vasorum (VVV).',
     },
@@ -1367,7 +1367,7 @@ export const VASCULAR_LEARNING_UNIT: LearningUnitContent = {
   videoUrl: 'https://www.youtube.com/watch?v=7vKPToC-oeY',
   videoTitle: 'Animation: Windkesselfunktion der Arterien (Folie 4)',
   videoNote:
-    'Die Original-Animation aus Folie 4 („Windkesselfunktion“) ist hier direkt eingebettet — zusätzlich stehen dir alle 9 PowerPoint-Folien und der Admin-Audio-Upload zur Verfügung.',
+    'Die komplette Thialer-Audio-Erklärung (43:36 Min.), alle 9 Unterrichtsfolien sowie die Original-Animation aus Folie 4 („Windkesselfunktion“) stehen hier direkt bereit.',
   slides: VASCULAR_SLIDES,
   mindmapExternalUrl: 'https://notebooklm.link.google/vawem59nnNoO',
   mindmapExternalLabel: 'Mindmap in NotebookLM öffnen',

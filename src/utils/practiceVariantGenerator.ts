@@ -113,6 +113,10 @@ export function createRandomizedVariantFromPool(
   const diagrams =
     allDiagrams.length <= 2
       ? allDiagrams
+      : allDiagrams.length >= 4
+      ? seedNumber <= 1
+        ? allDiagrams.slice(0, 4)
+        : shuffleItems(allDiagrams, rng).slice(0, 4)
       : seedNumber <= 1
       ? allDiagrams.slice(0, 3)
       : seedNumber % 2 === 0

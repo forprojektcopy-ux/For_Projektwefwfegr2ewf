@@ -12,6 +12,7 @@ export const GAME_UNIT_LABELS: Record<string, string> = {
   'anatomie-knochen-1': 'Anatomie · Knochen',
   'anatomie-bindegewebe-2': 'Anatomie · Bindegewebe',
   'anatomie-gefaesssystem-3': 'Anatomie · Gefäßsystem',
+  'anatomie-herz-4': 'Anatomie · Bau des Herzens',
   'physik-schwingungen-1': 'Physik · Schwingungen',
 };
 
@@ -1737,6 +1738,328 @@ export const BIO_FLY_QUESTION_BANK: Record<string, readonly CuratedGameQuestionS
       correctIndex: 0,
       explanation:
         'Nur dickwandige große Arterien und Venen überschreiten die maximale Diffusionsstrecke; einschichtige Kapillaren benötigen keine eigene Wanddurchblutung.',
+    },
+  ],
+  'anatomie-herz-4': [
+    {
+      id: 'bf-herz-01',
+      prompt: 'Wo liegt das menschliche Herz anatomisch im Brustkorb?',
+      options: [
+        'Im Mediastinum zwischen beiden Lungenflügeln, etwa zu zwei Dritteln links der Körpermitte',
+        'Direkt hinter dem Magen links unterhalb des Zwerchfells',
+        'Vollständig rechts des Brustbeins oberhalb des Schlüsselbeins',
+        'Symmetrisch mittig unmittelbar vor der Lendenwirbelsäule',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Das Herz liegt geschützt im Mittelfellraum (Mediastinum) zwischen den Lungenflügeln; die Herzspitze zeigt schräg nach vorne unten links.',
+    },
+    {
+      id: 'bf-herz-02',
+      prompt: 'Wie heißen die vier Schutz- und Wandschichten des Herzens von innen nach außen?',
+      options: [
+        'Endokard → Myokard → Epikard → Perikard',
+        'Perikard → Epikard → Myokard → Endokard',
+        'Endothel → Media → Intima → Adventitia',
+        'Myokard → Endokard → Perikard → Septum',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Innen kleidet das Endokard die Höhlen aus, darüber liegt der kräftige Herzmuskel (Myokard), außen das Epikard und herum der Herzbeutel (Perikard).',
+    },
+    {
+      id: 'bf-herz-03',
+      prompt: 'Welche Herzwandschicht kleidet die Herzhöhlen glatt aus und bildet zugleich die Herzklappen?',
+      options: ['Endokard', 'Myokard', 'Epikard', 'Perikard'],
+      correctIndex: 0,
+      explanation:
+        'Das Endokard ist eine spiegelglatte Innenhaut und verhindert Blutgerinnsel; seine Einfaltungen bilden alle vier Herzklappen.',
+    },
+    {
+      id: 'bf-herz-04',
+      prompt: 'Warum ist das Myokard der linken Herzkammer rund dreimal dicker als das der rechten Herzkammer?',
+      options: [
+        'Weil die linke Kammer gegen den hohen Widerstand des großen Körperkreislaufs pumpt',
+        'Weil durch die linke Kammer pro Minute dreimal mehr Blut fließt als durch die rechte',
+        'Weil die linke Kammer ausschließlich venöses Blut ansaugen muss',
+        'Weil das rechte Herz nur aus dünnem Vorhofgewebe besteht',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Beide Kammern fördern dasselbe Schlagvolumen, doch der Körperkreislauf benötigt ca. 120–125 mmHg statt ~25–32 mmHg im Lungenkreislauf.',
+    },
+    {
+      id: 'bf-herz-05',
+      prompt: 'Welche lateinischen Fachbegriffe bezeichnen exakt rechten Vorhof und rechte Herzkammer?',
+      options: [
+        'Atrium dextrum und Ventriculus dexter',
+        'Atrium sinistrum und Ventriculus sinister',
+        'Atrium dextrum und Ventriculus sinister',
+        'Septum dextrum und Apex cordis',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Atrium = Vorhof, Ventriculus = Herzkammer; dexter/dextrum = rechts, sinister/sinistrum = links.',
+    },
+    {
+      id: 'bf-herz-06',
+      prompt: 'Worauf muss man beim Betrachten einer klassischen anatomischen Herzabbildung von vorn achten?',
+      options: [
+        'Aus Patientensicht liegt das rechte Herz auf der linken Bildseite und das linke Herz auf der rechten Bildseite',
+        'Das rechte Herz liegt immer oben und das linke immer unten',
+        'Aus Patientensicht liegt das rechte Herz rechts im Bild',
+        'Vorhöfe und Kammern werden in Zeichnungen spiegelverkehrt übereinander dargestellt',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Anatomische Darstellungen folgen der Patientensicht: Was im Bild links gezeichnet ist, gehört zur rechten Körperhälfte.',
+    },
+    {
+      id: 'bf-herz-07',
+      prompt: 'Welche Aufgabe hat die muskulöse Herzscheidewand (Septum)?',
+      options: [
+        'Sie trennt sauerstoffarmes Blut der rechten Hälfte dicht vom sauerstoffreichen Blut der linken Hälfte',
+        'Sie leitet Blut direkt vom rechten Vorhof in den linken Vorhof weiter',
+        'Sie verankert die Sehnenfäden der Aortenklappe in der Herzwand',
+        'Sie sammelt das venöse Blut aus den Herzkranzgefäßen',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Das Septum sorgt dafür, dass sich venöses O₂-armes Blut (rechts) und arterielles O₂-reiches Blut (links) beim erwachsenen Menschen nicht mischen.',
+    },
+    {
+      id: 'bf-herz-08',
+      prompt: 'Welche zwei großen Gefäße münden mit sauerstoffarmem Blut direkt in den rechten Vorhof (Atrium dextrum)?',
+      options: [
+        'Vena cava superior und Vena cava inferior (obere und untere Hohlvene)',
+        'Rechte und linke Pulmonalvene',
+        'Aorta und Aortenbogen',
+        'Rechte und linke Pulmonalarterie',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Obere und untere Hohlvene sammeln das verbrauchte Blut aus dem großen Körperkreislauf und leiten es in den rechten Vorhof (zusätzlich mündet dort der Sinus coronarius).',
+    },
+    {
+      id: 'bf-herz-09',
+      prompt: 'Welchen Sauerstoffgehalt führt das Blut in den Pulmonalarterien bzw. den Pulmonalvenen?',
+      options: [
+        'Pulmonalarterien führen O₂-armes Blut zur Lunge; Pulmonalvenen führen O₂-reiches Blut zurück zum Herzen',
+        'Pulmonalarterien führen O₂-reiches Blut zur Lunge; Pulmonalvenen O₂-armes zurück',
+        'Beide Gefäßgruppen führen ausschließlich sauerstoffreiches Blut',
+        'Beide Gefäßgruppen führen ausschließlich sauerstoffarmes Blut',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Arterien führen vom Herzen weg (zur Lunge = noch O₂-arm); Venen führen zum Herzen hin (aus der Lunge = frisch mit O₂ beladen).',
+    },
+    {
+      id: 'bf-herz-10',
+      prompt: 'Welche Gefäßgruppen zweigen oben aus dem Aortenbogen ab, bevor sich das Hauptgefäß als Bauchaorta fortsetzt?',
+      options: [
+        'Die Kopf-Halsarterien und die Arterien zur oberen Extremität (Arme)',
+        'Die obere und untere Hohlvene',
+        'Die vier Lungenvenen aus dem linken Lungenflügel',
+        'Die große und die mittlere Herzvene',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Direkt oben am Aortenbogen entspringen die Versorgungsäste für Kopf, Hals und Arme; danach steigt die Aorta nach unten als Brust- und Bauchaorta ab.',
+    },
+    {
+      id: 'bf-herz-11',
+      prompt: 'Welche Herzklappe befindet sich zwischen rechtem Vorhof und rechter Herzkammer?',
+      options: [
+        'Trikuspidalklappe (Segelklappe mit 3 Segeln)',
+        'Mitralklappe / Bikuspidalklappe (2 Segel)',
+        'Aortenklappe (Taschenklappe)',
+        'Pulmonalklappe (Taschenklappe)',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Rechts zwischen Atrium dextrum und Ventriculus dexter sitzt die dreizipflige Trikuspidalklappe.',
+    },
+    {
+      id: 'bf-herz-12',
+      prompt: 'Wie lautet der alternative anatomische Name der linken Segelklappe neben „Mitralklappe“?',
+      options: [
+        'Bikuspidalklappe (2 Segel)',
+        'Trikuspidalklappe (3 Segel)',
+        'Semilunarklappe (Taschenklappe)',
+        'Sinusklappe',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Die linke AV-Klappe hat genau zwei Segel („bi“ = zwei) und erinnert an eine Bischofsmütze (Mitra) — daher Mitral- bzw. Bikuspidalklappe.',
+    },
+    {
+      id: 'bf-herz-13',
+      prompt: 'Welche beiden Herzklappen gehören zur Gruppe der Taschenklappen?',
+      options: [
+        'Pulmonalklappe und Aortenklappe',
+        'Trikuspidalklappe und Mitralklappe',
+        'Trikuspidalklappe und Aortenklappe',
+        'Mitralklappe und Pulmonalklappe',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Die beiden Ausflussklappen der Kammern (Pulmonal- und Aortenklappe) besitzen je drei halbmondförmige Taschen ohne Sehnenfäden.',
+    },
+    {
+      id: 'bf-herz-14',
+      prompt: 'Welche Aufgabe erfüllen Sehnenfäden (Chordae tendineae) und Papillarmuskeln an den Segelklappen?',
+      options: [
+        'Sie spannen bei Kammersystole an und verhindern ein Umschlagen der Klappensegel in den Vorhof',
+        'Sie drücken die Taschenklappen während der Entspannungsphase aktiv auf',
+        'Sie erzeugen den elektrischen Takt des Sinusknotens',
+        'Sie versorgen die Herzwand direkt mit Sauerstoff',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Bei geschlossener Segelklappe halten straffe Sehnenfäden und kontrahierte Papillarmuskeln die Segel gegen den hohen Kammerdruck dicht verschlossen.',
+    },
+    {
+      id: 'bf-herz-15',
+      prompt: 'In welchem Zustand befinden sich die Sehnenfäden einer geöffneten Segelklappe während der Füllungsphase?',
+      options: [
+        'Erschlafft bzw. entspannt',
+        'Maximal angespannt und gestrafft',
+        'In die Lungenarterie eingeklappt',
+        'Fest mit den Taschenklappen verhakt',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Solange das Blut in die entspannte Kammer einströmt, hängen die Segel nach unten und Sehnenfäden sowie Papillarmuskel sind entspannt.',
+    },
+    {
+      id: 'bf-herz-16',
+      prompt: 'Welche Reihenfolge beschreibt den korrekten Blutfluss durch das rechte Herz in Richtung Lunge?',
+      options: [
+        'Hohlvenen → Rechter Vorhof → Trikuspidalklappe → Rechte Kammer → Pulmonalklappe → Pulmonalarterien',
+        'Pulmonalvenen → Rechter Vorhof → Mitralklappe → Rechte Kammer → Aortenklappe → Aorta',
+        'Hohlvenen → Rechte Kammer → Pulmonalklappe → Rechter Vorhof → Trikuspidalklappe → Lunge',
+        'Aorta → Rechter Vorhof → Aortenklappe → Rechte Kammer → Trikuspidalklappe → Pulmonalvene',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Das venöse Körperblut passiert zuerst Trikuspidalklappe, dann rechte Kammer und schließlich über die Pulmonalklappe die Lungenarterien.',
+    },
+    {
+      id: 'bf-herz-17',
+      prompt: 'Wie unterscheiden sich die Kreislaufsysteme von Gliederfüßern/Weichtieren und Fischen vom menschlichen Kreislauf?',
+      options: [
+        'Gliederfüßer haben einen offenen Kreislauf (Hämolymphe); Fische einen einfachen Kreislauf über Kiemen',
+        'Gliederfüßer haben zwei völlig getrennte Herzkammern; Fische ein offenes Gefäßsystem',
+        'Fische pumpen Blut getrennt in zwei unabhängigen Kreisläufen durch zwei Lungenflügel',
+        'Reptilien, Fische und Säugetiere besitzen alle denselben einfachen Kreislauf',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Gliederfüßer/Weichtiere nutzen Hämolymphe im offenen Kreislauf, Fische einen einfachen Kiemenkreislauf, Reptilien zwei Kreisläufe mit unvollständiger Trennung.',
+    },
+    {
+      id: 'bf-herz-18',
+      prompt: 'Welche beiden Teilphasen bilden zusammen die Systole des Herzzyklus?',
+      options: [
+        'Anspannungsphase und Austreibungsphase',
+        'Entspannungsphase und Füllungsphase',
+        'Vorhofpause und Erregungsrückbildung',
+        'Füllungsphase und Anspannungsphase',
+      ],
+      correctIndex: 0,
+      explanation:
+        'In der Systole spannt sich das Myokard an (alle Klappen noch zu), bis die Taschenklappen öffnen und das Blut ausgetrieben wird.',
+    },
+    {
+      id: 'bf-herz-19',
+      prompt: 'Welche Herzklappen sind während der Austreibungsphase geöffnet und welche geschlossen?',
+      options: [
+        'Pulmonal- und Aortenklappe sind geöffnet; Trikuspidal- und Mitralklappe sind geschlossen',
+        'Trikuspidal- und Mitralklappe sind geöffnet; Pulmonal- und Aortenklappe sind geschlossen',
+        'Alle vier Herzklappen stehen gleichzeitig weit offen',
+        'Alle vier Herzklappen bleiben während des gesamten Auswurfs geschlossen',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Während des Blutauswurfs öffnen nur die Taschenklappen in die großen Schlagadern, während geschlossene Segelklappen den Rückfluss in die Vorhöfe sperren.',
+    },
+    {
+      id: 'bf-herz-20',
+      prompt: 'Welche charakteristischen Druckwerte (in mmHg) herrschen während eines Herzzyklus in der Aorta vs. linken Kammer?',
+      options: [
+        'Aorta ~80–120 mmHg (Windkessel) · Linke Kammer ~2–125 mmHg',
+        'Aorta ~0–12 mmHg · Linke Kammer ~80–200 mmHg',
+        'Beide fallen in der Diastole stets gemeinsam auf exakt 0 mmHg',
+        'Aorta ~25–32 mmHg · Linke Kammer dauerhaft konstant bei 10 mmHg',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Durch geschlossene Aortenklappe und elastische Aortenwand bleibt der Aortendruck diastolisch bei ~80 mmHg, während der linke Ventrikel auf ~2–5 mmHg abfällt.',
+    },
+    {
+      id: 'bf-herz-21',
+      prompt: 'Welcher Abschnitt bildet den primären natürlichen Schrittmacher (Taktgeber) im gesunden Herzen?',
+      options: [
+        'Der Sinusknoten in der Wand des rechten Vorhofs',
+        'Das His-Bündel im Kammerseptum',
+        'Die Purkinje-Fasern an der Herzspitze',
+        'Der Koronarvenensinus auf der Rückseite',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Spezialisierte Zellen im Sinusknoten depolarisieren spontan am schnellsten und geben damit den regulären Herzschlag vor.',
+    },
+    {
+      id: 'bf-herz-22',
+      prompt: 'Wie verläuft die elektrische Erregungsleitung des Herzens in der richtigen Reihenfolge?',
+      options: [
+        'Sinusknoten → AV-Knoten → His-Bündel → rechter & linker Kammerschenkel → Purkinje-Fasern',
+        'AV-Knoten → Sinusknoten → Purkinje-Fasern → His-Bündel → Kammerschenkel',
+        'His-Bündel → Sinusknoten → linker Vorhof → Kammerschenkel → AV-Knoten',
+        'Purkinje-Fasern → Kammerschenkel → AV-Knoten → His-Bündel → Sinusknoten',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Vom Sinusknoten läuft der Impuls zum AV-Knoten (kurze Verzögerung), über das His-Bündel durch die Klappenebene in beide Kammerschenkel zu den Purkinje-Fasern.',
+    },
+    {
+      id: 'bf-herz-23',
+      prompt: 'Warum verzögert der AV-Knoten die Weiterleitung des elektrischen Signals kurzfristig?',
+      options: [
+        'Damit sich die Vorhöfe erst vollständig kontrahieren und die Kammern füllen, bevor die Kammersystole startet',
+        'Damit die Aortenklappe vor der Mitralklappe schließen kann',
+        'Um den Blutdruck in der Aorta künstlich auf 0 mmHg abzusenken',
+        'Damit das Septum sich in der Systole komplett öffnen kann',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Die kurze Verzögerung im AV-Knoten garantiert den zeitlichen Versatz zwischen Vorhofkontraktion und anschließender Kammerkontraktion.',
+    },
+    {
+      id: 'bf-herz-24',
+      prompt: 'Welche Gefäße versorgen das Herzmuskelgewebe selbst direkt mit sauerstoffreichem Blut?',
+      options: [
+        'Linke und rechte Herzkranzarterie (A. coronaria sinistra & dextra)',
+        'Große und mittlere Herzvene (V. cardiaca magna & media)',
+        'Vena cava superior und Pulmonalarterien',
+        'Direkte Diffusion durch das dicke Myokard ohne eigene Gefäße',
+      ],
+      correctIndex: 0,
+      explanation:
+        'Direkt oberhalb der Aortenklappe entspringen beide Herzkranzarterien und ziehen bis zur Herzspitze hinab.',
+    },
+    {
+      id: 'bf-herz-25',
+      prompt: 'In welches Sammelgefäß fließen große, mittlere und kleine Herzvene, bevor das Blut wieder in den rechten Vorhof gelangt?',
+      options: [
+        'In den Koronarvenensinus (Sinus coronarius)',
+        'In den Aortenbogen (Arcus aortae)',
+        'In die linke Lungenarterie (A. pulmonalis sinistra)',
+        'In das Kammerseptum (His-Bündel)',
+      ],
+      correctIndex: 0,
+      explanation:
+        'V. cardiaca magna, media und parva münden rückseitig in den breiten Koronarvenensinus (Sinus coronarius), der direkt im rechten Vorhof endet.',
     },
   ],
   'physik-schwingungen-1': [

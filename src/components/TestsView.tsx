@@ -242,6 +242,8 @@ export function TestsView({
                     ? 'Bindegewebe spielen'
                     : u.id === 'anatomie-gefaesssystem-3'
                     ? 'Gefäßsystem spielen'
+                    : u.id === 'anatomie-herz-4'
+                    ? 'Herz spielen'
                     : u.id === 'physik-schwingungen-1'
                     ? 'Physik spielen'
                     : u.title}

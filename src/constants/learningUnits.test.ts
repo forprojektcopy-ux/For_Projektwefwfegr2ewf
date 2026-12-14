@@ -5,6 +5,7 @@ import path from 'node:path';
 import { CURATED_TESTS } from './tests.ts';
 import { BINDEGEWEBE_LEARNING_UNIT } from './connectiveTissueUnitData.ts';
 import { VASCULAR_LEARNING_UNIT } from './vascularUnitData.ts';
+import { HEART_LEARNING_UNIT } from './heartUnitData.ts';
 import { PHYSICS_OSCILLATION_LEARNING_UNIT } from './physicsOscillationUnitData.ts';
 import { BIO_FLY_QUESTION_BANK } from '../game/gameQuestions.ts';
 import { createRandomizedVariantFromPool } from '../utils/practiceVariantGenerator.ts';
@@ -152,7 +153,16 @@ describe('Vascular Learning Unit (Lerneinheit 3)', () => {
     assert.equal(vascularTest.unit.unitCode, 'Lerneinheit 03 · Anatomie');
     assert.equal(vascularTest.unit.summaryKind, 'vascular');
     assert.equal(vascularTest.unit.videoUrl, 'https://www.youtube.com/watch?v=7vKPToC-oeY');
+    assert.ok(vascularTest.unit.audioUrl.endsWith('.mp3'));
+    assert.equal(vascularTest.unit.audioDurationLabel, '43:36');
     assert.ok(vascularTest.unit.heroImageUrl?.endsWith('.jpg'));
+
+    const audioDiskPath = path.resolve(
+      process.cwd(),
+      'public',
+      vascularTest.unit.audioUrl.replace(/^\//, '')
+    );
+    assert.ok(fs.existsSync(audioDiskPath), `Missing vascular MP3 on disk: ${audioDiskPath}`);
 
     const heroDiskPath = path.resolve(
       process.cwd(),
@@ -176,6 +186,12 @@ describe('Vascular Learning Unit (Lerneinheit 3)', () => {
       );
       assert.ok(fs.existsSync(slideDiskPath), `Missing slide image on disk: ${slideDiskPath}`);
     });
+
+    let lastChSec = -1;
+    for (const ch of VASCULAR_LEARNING_UNIT.audioChapters) {
+      assert.ok(ch.timeSec > lastChSec && ch.timeSec < 2616);
+      lastChSec = ch.timeSec;
+    }
   });
 
   it('includes all four 1:1 NotebookLM links for mindmap and green/orange/red decks', () => {
@@ -307,12 +323,123 @@ describe('Physik Oscillations Learning Unit (physik-schwingungen-1)', () => {
   });
 });
 
-describe('Chapter-based Lernzusammenfassung across all 4 learning units', () => {
+describe('Heart Learning Unit (Lerneinheit 4)', () => {
+  it('registers Bau des Herzens unit with valid hero asset, NotebookLM media/mindmap URL, and all 11 slides on disk', () => {
+    const heartTest = CURATED_TESTS.find((t) => t.id === 'anatomie-herz-4');
+    assert.ok(heartTest?.unit, 'Herz Lerneinheit should be present');
+    assert.equal(heartTest.subject, 'anatomie');
+    assert.equal(heartTest.unit.unitCode, 'Lerneinheit 04 · Anatomie');
+    assert.equal(heartTest.unit.summaryKind, 'heart');
+    assert.equal(
+      heartTest.unit.mediaExternalUrl,
+      'https://notebooklm.link.google/RgAEht0D9WpL'
+    );
+    assert.equal(
+      heartTest.unit.mindmapExternalUrl,
+      'https://notebooklm.link.google/RgAEht0D9WpL'
+    );
+    assert.ok(heartTest.unit.audioUrl.endsWith('.mp3'));
+    assert.equal(heartTest.unit.audioDurationLabel, '70:42');
+    assert.ok(heartTest.unit.heroImageUrl?.endsWith('.jpg'));
+
+    const audioDiskPath = path.resolve(
+      process.cwd(),
+      'public',
+      heartTest.unit.audioUrl.replace(/^\//, '')
+    );
+    assert.ok(fs.existsSync(audioDiskPath), `Missing heart MP3 on disk: ${audioDiskPath}`);
+
+    const heroDiskPath = path.resolve(
+      process.cwd(),
+      heartTest.unit.heroImageUrl!.replace(/^\//, '')
+    );
+    assert.ok(fs.existsSync(heroDiskPath), `Missing heart hero on disk: ${heroDiskPath}`);
+
+    assert.equal(HEART_LEARNING_UNIT.slides.length, 11);
+    let lastSec = -1;
+    HEART_LEARNING_UNIT.slides.forEach((slide, idx) => {
+      assert.equal(slide.slideNumber, idx + 1);
+      assert.ok(slide.title.trim().length > 0);
+      assert.ok(slide.takeaways.length > 0);
+      assert.ok((slide.audioStartSec ?? 0) >= lastSec);
+      lastSec = slide.audioStartSec ?? 0;
+
+      const slideDiskPath = path.resolve(
+        process.cwd(),
+        'public',
+        slide.imageUrl.replace(/^\//, '')
+      );
+      assert.ok(fs.existsSync(slideDiskPath), `Missing slide image on disk: ${slideDiskPath}`);
+    });
+
+    let lastChSec = -1;
+    for (const ch of HEART_LEARNING_UNIT.audioChapters) {
+      assert.ok(ch.timeSec > lastChSec && ch.timeSec < 4242);
+      lastChSec = ch.timeSec;
+    }
+
+    assert.ok((BIO_FLY_QUESTION_BANK['anatomie-herz-4']?.length ?? 0) >= 20);
+  });
+
+  it('includes all three 1:1 NotebookLM flashcard URLs (green/orange/red, 36 cards each)', () => {
+    const urlsByLevel = Object.fromEntries(
+      HEART_LEARNING_UNIT.flashcardDecks.map((d) => [d.level, d.externalUrl])
+    );
+    assert.equal(urlsByLevel.easy, 'https://notebooklm.link.google/T1s0vmKM4f0y');
+    assert.equal(urlsByLevel.medium, 'https://notebooklm.link.google/kakPjFbKKTcYz');
+    assert.equal(urlsByLevel.hard, 'https://notebooklm.link.google/ae7d9sKonLHm');
+    HEART_LEARNING_UNIT.flashcardDecks.forEach((d) => {
+      assert.equal(d.cards.length, 36);
+    });
+  });
+
+  it('validates all 3 heart practice test variants, 5 diagram tasks, and randomized mix isolation', () => {
+    assert.equal(HEART_LEARNING_UNIT.practiceTests.length, 3);
+    for (const variant of HEART_LEARNING_UNIT.practiceTests) {
+      assert.equal(variant.singleChoice.length, 10);
+      assert.equal(variant.multipleAnswer.length, 10);
+      assert.equal(variant.openQuestions.length, 4);
+      assert.ok(variant.diagramTasks.length >= 4);
+
+      for (const q of variant.singleChoice) {
+        assert.ok(q.correctIndex >= 0 && q.correctIndex < q.options.length);
+      }
+      for (const q of variant.multipleAnswer) {
+        assert.ok(q.correctIndices.length > 0);
+        q.correctIndices.forEach((idx) =>
+          assert.ok(idx >= 0 && idx < q.options.length)
+        );
+      }
+      for (const task of variant.diagramTasks) {
+        assert.ok(task.pins.length >= 6);
+        for (const pin of task.pins) {
+          assert.ok(
+            task.labelPool.includes(pin.correctLabel),
+            `labelPool missing "${pin.correctLabel}" in task ${task.id}`
+          );
+        }
+      }
+    }
+
+    const mixed = createRandomizedVariantFromPool(
+      HEART_LEARNING_UNIT.practiceTests,
+      3,
+      () => 0.42
+    );
+    assert.equal(mixed.singleChoice.length, 10);
+    assert.equal(mixed.multipleAnswer.length, 10);
+    assert.equal(mixed.openQuestions.length, 4);
+    assert.equal(mixed.diagramTasks.length, 4);
+    assert.ok(mixed.singleChoice.every((q) => q.id.startsWith('hz-')));
+  });
+});
+
+describe('Chapter-based Lernzusammenfassung across all 5 learning units', () => {
   it('orders all chapters sequentially, attaches chapter images or interactive widgets, and omits Folie/PowerPoint clutter', () => {
     const units = CURATED_TESTS.map((t) => t.unit).filter(
       (u): u is NonNullable<typeof u> => Boolean(u)
     );
-    assert.equal(units.length, 4);
+    assert.equal(units.length, 5);
 
     const forbiddenPattern = /\b(folie|folien|powerpoint)\b/i;
 
@@ -356,8 +483,13 @@ describe('Chapter-based Lernzusammenfassung across all 4 learning units', () => 
             if (unit.summaryKind === 'physics_oscillations') {
               assert.ok(!forbiddenPattern.test(img.caption), `Unexpected slide word in caption: ${img.caption}`);
             }
-            const diskPath = path.resolve(process.cwd(), img.url.replace(/^\//, ''));
-            assert.ok(fs.existsSync(diskPath), `Missing chapter illustration on disk: ${diskPath}`);
+            const relUrl = img.url.replace(/^\//, '');
+            const rootPath = path.resolve(process.cwd(), relUrl);
+            const publicPath = path.resolve(process.cwd(), 'public', relUrl);
+            assert.ok(
+              fs.existsSync(rootPath) || fs.existsSync(publicPath),
+              `Missing chapter illustration on disk: ${rootPath} or ${publicPath}`
+            );
           }
         }
       });

@@ -72,6 +72,7 @@ export type GameLeaderboardCategoryId =
   | 'anatomie-knochen-1'
   | 'anatomie-bindegewebe-2'
   | 'anatomie-gefaesssystem-3'
+  | 'anatomie-herz-4'
   | 'physik-schwingungen-1';
 
 export interface GameLeaderboardEntry extends AvatarConfig {
@@ -212,6 +213,9 @@ export type SummaryVisualWidget =
   | 'vascular_mechanisms'
   | 'vascular_capillaries'
   | 'vascular_matrix'
+  | 'heart_flow_pathway'
+  | 'heart_valves_matrix'
+  | 'heart_cycle_conduction'
   | 'phys_pendulum_intro'
   | 'phys_freq_calculator'
   | 'phys_types_compare'
@@ -292,6 +296,11 @@ export type DiagramKind =
   | 'circulation_vasa'
   | 'vessel_layers'
   | 'capillary_types'
+  | 'heart_layers_chambers'
+  | 'heart_vessels'
+  | 'heart_valves'
+  | 'heart_conduction'
+  | 'heart_coronary_cycle'
   | 'oscillation_pendulum'
   | 'oscillation_sine_curve'
   | 'oscillation_pendulum_types';
@@ -349,7 +358,7 @@ export interface PracticeAttemptRecord {
 
 export interface LearningUnitContent {
   unitCode: string;
-  summaryKind?: 'bone' | 'connective_tissue' | 'vascular' | 'physics_oscillations';
+  summaryKind?: 'bone' | 'connective_tissue' | 'vascular' | 'heart' | 'physics_oscillations';
   summaryTitle?: string;
   summaryBadge?: string;
   heroImageUrl?: string;

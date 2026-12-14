@@ -124,6 +124,8 @@ export function extractPlayableUnits(tests: TestItem[]): PlayableUnitOption[] {
             ? 'Bindegewebe'
             : t.id === 'anatomie-gefaesssystem-3'
             ? 'Gefäßsystem'
+            : t.id === 'anatomie-herz-4'
+            ? 'Herz'
             : t.id === 'physik-schwingungen-1'
             ? 'Schwingungen'
             : t.title.slice(0, 18),

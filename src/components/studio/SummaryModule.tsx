@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpenCheck, Bone, Lightbulb, Maximize2, X } from 'lucide-react';
+import { BookOpenCheck, Bone, Heart, Lightbulb, Maximize2, X } from 'lucide-react';
 import type { SummarySection, SummaryVisualWidget } from '../../types';
 import {
   FrequencyPeriodLab,
@@ -17,7 +17,7 @@ interface SummaryModuleProps {
   intro: string;
   sections: SummarySection[];
   sourceNote: string;
-  summaryKind?: 'bone' | 'connective_tissue' | 'vascular' | 'physics_oscillations';
+  summaryKind?: 'bone' | 'connective_tissue' | 'vascular' | 'heart' | 'physics_oscillations';
   summaryTitle?: string;
   summaryBadge?: string;
   heroImageUrl?: string;
@@ -151,6 +151,288 @@ const VASCULAR_TYPE_MATRIX = [
       'Darm → Leber (Pfortader) · Haut-AV-Anastomose · Wand großer Arterien/Venen',
   },
 ];
+
+const HEART_VALVES_MATRIX = [
+  {
+    type: 'Trikuspidalklappe',
+    features:
+      'Segelklappe (AV-Klappe) · 3 Segel · verankert über Sehnenfäden (Chordae tendineae) am Papillarmuskel · öffnet in der Diastole (Füllungsphase)',
+    examples: 'Zwischen Atrium dextrum (rechter Vorhof) & Ventriculus dexter (rechte Kammer)',
+  },
+  {
+    type: 'Pulmonalklappe',
+    features:
+      'Taschenklappe (Semilunarklappe) · 3 halbmondförmige Taschen · keine Sehnenfäden · öffnet in der Systole (Austreibungsphase)',
+    examples: 'Ausgang Ventriculus dexter → Pulmonalarterien Richtung Lunge',
+  },
+  {
+    type: 'Mitralklappe (Bikuspidalklappe)',
+    features:
+      'Segelklappe (AV-Klappe) · 2 Segel („Bischofsmütze“) · stärkste Verankerung an Sehnenfäden & Papillarmuskeln · öffnet in der Diastole',
+    examples: 'Zwischen Atrium sinistrum (linker Vorhof) & Ventriculus sinister (linke Kammer)',
+  },
+  {
+    type: 'Aortenklappe',
+    features:
+      'Taschenklappe (Semilunarklappe) · 3 Taschen · direkt dahinter entspringen die beiden Herzkranzarterien · öffnet in der Systole',
+    examples: 'Ausgang Ventriculus sinister → Aorta (Körperkreislauf)',
+  },
+];
+
+const HEART_FLOW_RIGHT = [
+  { label: 'Hohlvenen', detail: 'Vena cava superior & inferior bringen O₂-armes Blut aus oberem und unterem Körper.' },
+  { label: 'Atrium dextrum', detail: 'Rechter Vorhof sammelt Körperblut (und venöses Herzblut aus dem Sinus coronarius).' },
+  { label: 'Trikuspidalklappe', detail: 'Segelklappe mit 3 Segeln öffnet bei entspannter Kammer in den rechten Ventrikel.' },
+  { label: 'Ventriculus dexter', detail: 'Rechte Kammer pumpt mit moderatem Druck (~25–32 mmHg) durch den Lungenkreislauf.' },
+  { label: 'Pulmonalklappe', detail: 'Taschenklappe am Kammerausgang; verhindert Rückstrom aus der Lungenarterie in der Diastole.' },
+  { label: 'Pulmonalarterien → Lunge', detail: 'Führen O₂-armes Blut vom Herzen weg zur Lunge — hier erfolgt der Gasaustausch.' },
+];
+
+const HEART_FLOW_LEFT = [
+  { label: 'Pulmonalvenen', detail: 'Vier Lungenvenen führen frisch mit Sauerstoff angereichertes Blut aus der Lunge zum Herzen.' },
+  { label: 'Atrium sinistrum', detail: 'Linker Vorhof nimmt das O₂-reiche Blut aus der Lunge auf.' },
+  { label: 'Mitralklappe', detail: 'Zweizipflige Segelklappe (Bikuspidalklappe) öffnet während der Füllungsphase.' },
+  { label: 'Ventriculus sinister', detail: 'Linke Kammer mit ~3× dickerem Myokard baut bis zu 125 mmHg Spitzendruck auf.' },
+  { label: 'Aortenklappe', detail: 'Taschenklappe öffnet in der Austreibungsphase, sobald der Kammerdruck den Aortendruck übersteigt.' },
+  { label: 'Aorta → Körper', detail: 'Über Aortenbogen (Kopf-Hals & Arme) und Bauchaorta gelangt O₂-reiches Blut in alle Organe.' },
+];
+
+const HEART_CYCLE_PHASES = [
+  {
+    id: 'anspannung',
+    phaseGroup: 'Systole (Anspannung)',
+    title: '1. Anspannungsphase',
+    myocardium: 'Myokard spannt sich stark an (Druck steigt links rasant auf ~80 mmHg)',
+    avValves: 'Geschlossen (1. Herzton · Sehnenfäden gespannt)',
+    semiValves: 'Noch geschlossen',
+    pressureNote: 'Linker Ventrikel steigt steil an · Aorta bleibt bei ~80 mmHg',
+    summary: 'Alle 4 Herzklappen sind kurzzeitig gleichzeitig geschlossen, bis der Kammerdruck die Taschenklappen aufdrückt.',
+  },
+  {
+    id: 'austreibung',
+    phaseGroup: 'Systole (Auswurf)',
+    title: '2. Austreibungsphase',
+    myocardium: 'Myokard kontrahiert maximal',
+    avValves: 'Geschlossen (Papillarmuskeln sichern Segel)',
+    semiValves: 'Geöffnet (Pulmonal- & Aortenklappe)',
+    pressureNote: 'Linker Ventrikel ~125 mmHg · Aorta ~120 mmHg · Rechte Kammer ~25–32 mmHg',
+    summary: 'Blut strömt aus beiden Kammern gleichzeitig in Lungenarterie und Aorta.',
+  },
+  {
+    id: 'entspannung',
+    phaseGroup: 'Diastole (Entspannung)',
+    title: '3. Entspannungsphase',
+    myocardium: 'Myokard erschlafft — Kammerdruck fällt steil ab',
+    avValves: 'Noch geschlossen',
+    semiValves: 'Geschlossen (2. Herzton)',
+    pressureNote: 'Aorta fällt dank Windkessel nur auf ~80 mmHg · Kammer sinkt Richtung 0–5 mmHg',
+    summary: 'Taschenklappen schlagen zu; erst kurz danach öffnet der sinkende Kammerdruck die Segelklappen.',
+  },
+  {
+    id: 'fuellung',
+    phaseGroup: 'Diastole (Füllung)',
+    title: '4. Füllungsphase',
+    myocardium: 'Kammermyokard weitgehend entspannt; Vorhöfe werfen am Ende nach',
+    avValves: 'Geöffnet (Trikuspidal- & Mitralklappe · Sehnenfäden locker)',
+    semiValves: 'Geschlossen',
+    pressureNote: 'Linker Vorhof ~8–12 mmHg > Kammer ~2–8 mmHg · Koronargefäße optimal durchblutet',
+    summary: 'Blut fließt aus beiden Vorhöfen in die Kammern und füllt das Schlagvolumen für den nächsten Zyklus.',
+  },
+] as const;
+
+const HEART_CONDUCTION_CHAIN = [
+  { step: '01', name: 'Sinusknoten', detail: 'Primärer Schrittmacher im rechten Vorhof (autonomer Grundtakt).' },
+  { step: '02', name: 'AV-Knoten', detail: 'Kurze Verzögerung am Vorhofboden, damit sich Kammern erst füllen.' },
+  { step: '03', name: 'His-Bündel', detail: 'Einzige elektrische Brücke durch die bindegewebige Klappenebene.' },
+  { step: '04', name: 'Rechter & Linker Kammerschenkel', detail: 'Leiten Erregung entlang des Septums bis zur Herzspitze.' },
+  { step: '05', name: 'Purkinje-Fasern', detail: 'Verteilen Impuls von unten nach oben an die Kammermuskulatur.' },
+];
+
+function HeartFlowPathwayWidget() {
+  const [circuit, setCircuit] = useState<'right' | 'left'>('right');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const steps = circuit === 'right' ? HEART_FLOW_RIGHT : HEART_FLOW_LEFT;
+  const activeStep = steps[activeIdx] || steps[0];
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <p className="text-xs font-semibold text-[#0d9488]">
+            Interaktiver Blutweg · Folie 7 &amp; 8
+          </p>
+          <h5 className="font-display text-base font-bold text-[#0b2545] mt-0.5">
+            Durchgangsstationen im rechten &amp; linken Herzen
+          </h5>
+        </div>
+        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => {
+              setCircuit('right');
+              setActiveIdx(0);
+            }}
+            className={`px-3 min-h-[36px] rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+              circuit === 'right'
+                ? 'bg-[#0284c7] text-white'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            Rechtsweg (O₂-arm)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setCircuit('left');
+              setActiveIdx(0);
+            }}
+            className={`px-3 min-h-[36px] rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+              circuit === 'left'
+                ? 'bg-[#b91c1c] text-white'
+                : 'text-slate-600 hover:bg-slate-50'
+            }`}
+          >
+            Linksweg (O₂-reich)
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        {steps.map((st, idx) => {
+          const isSelected = idx === activeIdx;
+          return (
+            <button
+              key={st.label}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`text-left rounded-xl border p-2.5 min-h-[56px] cursor-pointer transition-colors ${
+                isSelected
+                  ? circuit === 'right'
+                    ? 'bg-sky-50 border-sky-500 text-sky-950'
+                    : 'bg-rose-50 border-rose-500 text-rose-950'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-[#0d9488]'
+              }`}
+            >
+              <div className="font-mono text-[11px] font-bold text-slate-400 tabular-nums">
+                0{idx + 1}
+              </div>
+              <div className="font-display text-xs font-bold leading-snug mt-0.5">
+                {st.label}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
+          circuit === 'right'
+            ? 'border-sky-200 bg-sky-50/70 text-sky-950'
+            : 'border-rose-200 bg-rose-50/70 text-rose-950'
+        }`}
+      >
+        <strong className="font-display font-bold">{activeStep.label}: </strong>
+        <span>{activeStep.detail}</span>
+      </div>
+    </div>
+  );
+}
+
+function HeartCycleConductionWidget() {
+  const [phaseId, setPhaseId] = useState<(typeof HEART_CYCLE_PHASES)[number]['id']>('austreibung');
+  const current =
+    HEART_CYCLE_PHASES.find((p) => p.id === phaseId) || HEART_CYCLE_PHASES[0];
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+      <div>
+        <p className="text-xs font-semibold text-[#0d9488]">
+          Interaktiver Zyklus- &amp; Takt-Explorer · Folie 9 &amp; 10
+        </p>
+        <h5 className="font-display text-base font-bold text-[#0b2545] mt-0.5">
+          Herzzyklus (Klappen &amp; Druck) + Erregungsleitung
+        </h5>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        {HEART_CYCLE_PHASES.map((phase) => {
+          const active = phase.id === current.id;
+          return (
+            <button
+              key={phase.id}
+              type="button"
+              onClick={() => setPhaseId(phase.id)}
+              className={`text-left rounded-xl border p-3 min-h-[56px] cursor-pointer transition-colors ${
+                active
+                  ? 'bg-[#0b2545] text-white border-[#0b2545] shadow-xs'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#0d9488]'
+              }`}
+            >
+              <div
+                className={`text-[11px] font-semibold ${
+                  active ? 'text-emerald-300' : 'text-[#0d9488]'
+                }`}
+              >
+                {phase.phaseGroup}
+              </div>
+              <div className="font-display text-xs sm:text-sm font-bold mt-0.5">
+                {phase.title}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          {current.summary}
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-2.5">
+            <span className="font-semibold text-slate-500 block">Herzmuskel (Myokard)</span>
+            <span className="font-semibold text-[#0b2545]">{current.myocardium}</span>
+          </div>
+          <div className="rounded-lg bg-slate-50 border border-slate-200/80 p-2.5">
+            <span className="font-semibold text-slate-500 block">Druckwerte (Folie 9)</span>
+            <span className="font-mono font-semibold text-[#0b2545] tabular-nums">
+              {current.pressureNote}
+            </span>
+          </div>
+          <div className="rounded-lg bg-emerald-50/70 border border-emerald-200 p-2.5">
+            <span className="font-semibold text-emerald-800 block">Segelklappen (Trikuspidal &amp; Mitral)</span>
+            <span className="font-bold text-emerald-950">{current.avValves}</span>
+          </div>
+          <div className="rounded-lg bg-amber-50/70 border border-amber-200 p-2.5">
+            <span className="font-semibold text-amber-800 block">Taschenklappen (Pulmonal &amp; Aorta)</span>
+            <span className="font-bold text-amber-950">{current.semiValves}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 space-y-2">
+        <div className="text-xs font-bold text-amber-950">
+          Reihenfolge der elektrischen Erregungsleitung (Folie 10):
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          {HEART_CONDUCTION_CHAIN.map((node) => (
+            <div
+              key={node.step}
+              className="rounded-lg bg-white border border-amber-200/80 p-2.5 space-y-0.5"
+            >
+              <div className="font-mono text-[11px] font-bold text-[#0d9488] tabular-nums">
+                {node.step}
+              </div>
+              <div className="font-display text-xs font-bold text-[#0b2545]">
+                {node.name}
+              </div>
+              <p className="text-[11px] text-slate-600 leading-snug">{node.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface MatrixRow {
   type: string;
@@ -618,6 +900,45 @@ function ChapterVisualWidget({ widget }: { widget: SummaryVisualWidget }) {
         />
       );
 
+    case 'heart_flow_pathway':
+      return <HeartFlowPathwayWidget />;
+
+    case 'heart_valves_matrix':
+      return (
+        <div className="space-y-4">
+          <ChapterMatrixTable
+            eyebrow="Vergleichsmatrix · Klappenebene (Folie 5 &amp; 6)"
+            title="Alle 4 Herzklappen im Überblick"
+            colHeadType="Herzklappe"
+            colHeadExamples="Anatomische Lage"
+            rows={HEART_VALVES_MATRIX}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 space-y-1">
+              <div className="text-xs sm:text-sm font-bold text-emerald-950">
+                Geöffnete Segelklappe (Diastole)
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Sehnenfäden (Chordae tendineae) und Papillarmuskel sind{' '}
+                <strong>erschlafft</strong> — Blut strömt frei aus dem Vorhof in die Herzkammer.
+              </p>
+            </div>
+            <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5 space-y-1">
+              <div className="text-xs sm:text-sm font-bold text-rose-950">
+                Geschlossene Segelklappe (Systole)
+              </div>
+              <p className="text-xs text-slate-700 leading-relaxed">
+                Kammerdruck drückt Segel zusammen; <strong>Sehnenfäden &amp; Papillarmuskel spannen an</strong>{' '}
+                und verhindern ein Zurückschlagen in den Vorhof.
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'heart_cycle_conduction':
+      return <HeartCycleConductionWidget />;
+
     case 'phys_pendulum_intro':
       return <PendulumIntroLab />;
 
@@ -651,6 +972,7 @@ export function SummaryModule({
   intro,
   sections,
   sourceNote,
+  summaryKind,
   summaryTitle = 'Aufbau & Funktion unserer Knochen',
   summaryBadge,
   heroImageUrl,
@@ -738,7 +1060,11 @@ export function SummaryModule({
               />
             ) : (
               <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 text-[#0b2545]">
-                <Bone className="w-12 h-12 text-[#0d9488] mb-2" />
+                {summaryKind === 'heart' ? (
+                  <Heart className="w-12 h-12 text-[#0d9488] mb-2" />
+                ) : (
+                  <Bone className="w-12 h-12 text-[#0d9488] mb-2" />
+                )}
                 <span className="font-display font-bold text-sm">
                   {summaryTitle}
                 </span>

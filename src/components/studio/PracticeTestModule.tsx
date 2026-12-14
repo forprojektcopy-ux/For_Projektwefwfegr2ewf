@@ -771,9 +771,9 @@ export function PracticeTestModule({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0 w-full">
       {/* Variant Selection + Endless Generator */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 min-w-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
             <p className="text-xs font-semibold text-[#0d9488]">
@@ -1282,15 +1282,21 @@ export function PracticeTestModule({
       {/* STEP 4: Interactive Diagram Labeling (Tap OR Drag-and-Drop onto Pins) */}
       {step === 'diagram' && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
-            <h4 className="font-display text-lg font-bold text-[#0b2545]">
-              {unitId?.startsWith('physik-')
-                ? 'Teil 4 · Bilder & Physik-Grafiken beschriften'
-                : 'Teil 4 · Bilder & Anatomie-Grafiken beschriften'}
-            </h4>
-            <p className="text-sm text-slate-600 mt-0.5">
-              Ziehe einen Begriff direkt auf eine Nummer auf der Grafik — oder tippe erst auf einen Punkt und wähle dann den Fachbegriff aus.
-            </p>
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 className="font-display text-lg font-bold text-[#0b2545]">
+                {unitId?.startsWith('physik-')
+                  ? 'Teil 4 · Bilder & Physik-Grafiken beschriften'
+                  : 'Teil 4 · Bilder & Anatomie-Grafiken beschriften'}
+              </h4>
+              <p className="text-sm text-slate-600 mt-0.5">
+                Ziehe einen Begriff direkt auf eine Nummer auf der Grafik — oder tippe erst auf einen Punkt und wähle dann den Fachbegriff aus.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-xs font-mono font-bold text-[#0b2545] tabular-nums shrink-0 self-start sm:self-center">
+              <span>{diagramPinsAnswered}/{diagramPinsTotal}</span>
+              <span className="font-sans font-semibold text-[#0f766e]">Markierungen gesetzt</span>
+            </div>
           </div>
 
           {activeVariant.diagramTasks.map((task) => {
@@ -1332,8 +1338,8 @@ export function PracticeTestModule({
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-                  <div className="lg:col-span-7">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start min-w-0">
+                  <div className="lg:col-span-7 min-w-0">
                     <BoneDiagramCanvas
                       task={task}
                       answers={taskAnswers}
@@ -1346,7 +1352,7 @@ export function PracticeTestModule({
                     />
                   </div>
 
-                  <div className="lg:col-span-5 space-y-4">
+                  <div className="lg:col-span-5 space-y-4 min-w-0">
                     {activePin && (
                       <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
                         <div className="text-xs font-semibold text-[#0d9488]">
@@ -1389,7 +1395,7 @@ export function PracticeTestModule({
                                 if (suppressChipClickRef.current) return;
                                 assignDiagramLabel(task.id, label);
                               }}
-                              className={`touch-none select-none inline-flex items-center gap-1.5 px-3 sm:px-3.5 min-h-[44px] rounded-xl border text-xs font-semibold transition-colors cursor-grab active:cursor-grabbing ${
+                              className={`touch-none select-none inline-flex items-center gap-1.5 max-w-full px-3 sm:px-3.5 py-2 min-h-[44px] rounded-xl border text-xs font-semibold text-left leading-snug transition-colors cursor-grab active:cursor-grabbing ${
                                 isBeingDragged
                                   ? 'opacity-45 border-dashed border-[#0d9488] bg-emerald-50 text-[#0b2545]'
                                   : usedByPin
@@ -1402,7 +1408,7 @@ export function PracticeTestModule({
                                   usedByPin ? 'text-white/60' : 'text-slate-400'
                                 }`}
                               />
-                              <span>
+                              <span className="break-words">
                                 {usedByPin ? `${usedByPin.number}. ${label}` : label}
                               </span>
                             </motion.button>
@@ -1411,7 +1417,7 @@ export function PracticeTestModule({
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                    <div className="pt-2 border-t border-slate-100 space-y-1.5 min-w-0">
                       <div className="text-xs font-semibold text-slate-500">
                         Aktuelle Zuordnung (auch als Ablagefläche):
                       </div>
@@ -1423,7 +1429,7 @@ export function PracticeTestModule({
                             key={pin.id}
                             data-drop-task={task.id}
                             data-drop-pin={pin.id}
-                            className={`flex items-center justify-between gap-2 text-xs py-1.5 px-2.5 rounded-xl border transition-colors ${
+                            className={`flex items-center justify-between gap-2 min-w-0 text-xs py-1.5 px-2.5 rounded-xl border transition-colors ${
                               isDropRow
                                 ? 'bg-emerald-50 border-[#0d9488]'
                                 : 'border-transparent hover:bg-slate-50'
@@ -1437,9 +1443,9 @@ export function PracticeTestModule({
                                   [task.id]: pin.id,
                                 }))
                               }
-                              className="text-left flex-1 min-h-[36px] font-medium text-slate-700 cursor-pointer truncate flex items-center"
+                              className="text-left flex-1 min-w-0 min-h-[36px] font-medium text-slate-700 cursor-pointer truncate flex items-center"
                             >
-                              <span className="font-mono font-bold text-[#0b2545] mr-2">
+                              <span className="font-mono font-bold text-[#0b2545] mr-2 shrink-0">
                                 {pin.number}.
                               </span>
                               <span className="truncate">
